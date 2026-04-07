@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+// Body & UI Font
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+
+// Monospace Font (Labels, Stats)
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
+});
+
+// Display / Hero Font
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
 });
 
 export const metadata: Metadata = {
-  title: "Utkarsh Srivastava | Full Stack Developer & AI Innovator",
-  description: "Portfolio of Utkarsh Srivastava — Full Stack Developer, AI Innovator, and UI/UX Designer specializing in scalable web applications and intelligent systems.",
-  keywords: ["Full Stack Developer", "AI Innovator", "Web Developer", "MERN Stack", "Next.js", "React", "Utkarsh Srivastava"],
+  title: "Utkarsh Srivastava | Build & Compete",
+  description: "I build AI-integrated products that ship — and compete. Portfolio of Utkarsh Srivastava.",
+  keywords: ["Full Stack Developer", "AI Innovator", "Machine Learning", "Web Developer", "Next.js", "Utkarsh Srivastava"],
   authors: [{ name: "Utkarsh Srivastava" }],
   icons: {
     icon: "/favicon.png",
@@ -22,9 +32,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://utkarshsrivastava.me",
-    title: "Utkarsh Srivastava | Full Stack Developer & AI Innovator",
-    description: "Building scalable, intelligent, and user-centric digital experiences through code and creativity.",
-    siteName: "Utkarsh Srivastava Portfolio",
+    title: "Utkarsh Srivastava | Build & Compete",
+    description: "2nd-year CSE undergrad building real-world AI products.",
+    siteName: "Utkarsh Srivastava",
   },
 };
 
@@ -37,9 +47,10 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased selection:bg-accent/30 selection:text-white",
-          inter.variable,
-          jetbrainsMono.variable
+          "min-h-screen",
+          dmSans.variable,
+          jetbrainsMono.variable,
+          instrumentSerif.variable
         )}
       >
         <SmoothScroll />
